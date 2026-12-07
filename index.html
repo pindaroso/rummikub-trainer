@@ -500,6 +500,26 @@ function ham(kind='idle',txt,force){if(!S.settings.ham)return;const el=document.
  const n=document.getElementById('hamn');n.textContent=1+(Math.random()*13|0);n.style.fill=pk(['#1b1b1b','#d6141b','#1d55b8','#e57f00']);
  el.querySelector('p').textContent=quiet?(mode==='run'?pk(['wheee','zoom zoom','late for wheel practice','','']):''):txt||(xm&&kind==='win'&&Math.random()<.5?'Merry Rummikub! *jingles*':xm&&idle&&Math.random()<.6?pk(HQ.xmas):pk(HQ[kind]||HQ.idle));
  void el.offsetWidth;el.classList.add('on');clearTimeout(hamT);hamT=setTimeout(()=>el.classList.remove('on'),mode==='run'?3500:quiet?2600:4400)}
+/* Teddy watches the player's own turns: l is the log entry just written (tiles played, the biggest play available, rearranged or not, seconds). First line whose dice roll passes is spoken. */
+function hamMove(l){if(!G||G.mode!=='game')return;const P=me(),mine=G.log.filter(x=>x.p===0),n=l.ids.length,tour=G.tour,l3=mine.slice(-3),c=[];
+ if(l.k==='play'){
+  if(!G.wasOpen)c.push([.8,1,pk(['You\'re open! The whole table is yours now.','Opened! I did a tiny fist pump. Tiny fists.'])]);
+  if(P.hand.length<=3)c.push([.8,1,pk([P.hand.length+' left! I can\'t watch. I\'m watching.','So close. I\'m holding my breath and also a seed.'])]);
+  if(l.ids.some(id=>id>=104))c.push([.5,0,pk(['Joker on the table! Bold. I respect it.','You played the joker. May it serve you well.'])]);
+  if(n>=l.best&&l.m&&n>=2)c.push([.6,0,pk(['Table surgery AND the biggest play. Show-off. I love it.','You rearranged that like a pro. Paws up.'])]);
+  if(n>=l.best&&n>=4)c.push([.7,0,pk([n+' tiles in one go! I felt that in my cheeks.','That was the biggest play on the board. '+n+' tiles. Chef\'s kiss.'])]);
+  if(l3.length===3&&l3.every(x=>x.k==='play'&&x.ids.length>=x.best))c.push([.5,0,'Three perfect turns in a row. I\'m framing this.']);
+  if(l.m)c.push([.3,0,pk(['Ooh, a rearrangement. Tidy.','You moved the table around. I like the new layout.'])]);
+  if(l.sec<=8&&n>=2&&G.limit)c.push([.3,0,'That was quick. You planned on their time, didn\'t you. Clever.']);
+  if(n<l.best&&!tour)c.push([.3,0,pk(['Good play. There was a little more hiding in there; the review will show you.','Solid. Psst: '+(l.best-n)+' more could have gone down. We\'ll look at it later.'])]);
+  if(n>=l.best)c.push([.12,0,pk(['That was the max. Nicely seen.','Best play available. I checked.'])])}
+ else{
+  if(l.k==='timeout')c.push([.7,1,pk(['The clock is rude. Deep breath. Next turn is yours.','Time got us. Bank the easy play first next time. You\'ve got this.'])]);
+  if(l3.length===3&&l3.every(x=>x.k!=='play'))c.push([.6,0,'Three draws running. The pool owes you a nice one.']);
+  if(l.miss&&!tour)c.push([.35,0,pk(['No shame in drawing. Psst: there was a play in there. Hint knows.','Drawing is fine! There was something on the table though. Next time, squint.'])]);
+  if(!l.miss&&!tour&&G.wasOpen)c.push([.25,0,pk(['Nothing was there. I looked too. Good draw.','Right call: no play existed. Even I couldn\'t find one.'])]);
+  c.push([.08,0,pk(HQ.draw)])}
+ for(const[p,f,t]of c)if(Math.random()<p){ham('idle',t,f);return}}
 const hamNext=()=>setTimeout(()=>{if(!document.hidden&&!SH.innerHTML)ham();hamNext()},(4+Math.random()*8)*60000);hamNext();
 
 /* ---------- router ---------- */
@@ -533,7 +553,7 @@ function vToday(){const dl=daysLeft(),[ph,phd]=phase(dl),d=S.days[today()]||{},r
  <section><div class="card"><h3>Jewish mode <span class="heb">מצב יהודי</span></h3><p class="small mut" style="margin:6px 0">Rummikub was born in a Jewish family workshop in Bat Yam. This mode plays it that way.</p>
  <label class="tog"><input type="checkbox" data-set="jm" ${jm?'checked':''}> Turn on Jewish mode</label>
  ${jm?`<label class="tog"><input type="checkbox" data-set="hebnum" ${S.settings.hebnum?'checked':''}> Hebrew numerals on tiles (א to יג)</label><label class="tog"><input type="checkbox" data-set="shabbat" ${S.settings.shabbat?'checked':''}> Keep Shabbat and festivals as rest days</label><p class="note">Adds the Hebrew date and festival greetings. Rest days never break your streak. They follow the calendar date; the day itself begins the evening before.</p>`:''}</div>
- <div class="card" style="margin-top:14px"><label class="tog"><input type="checkbox" data-set="ham" ${S.settings.ham?'checked':''}> Teddy the hamster drops in now and then</label><p class="note">Every few minutes, from a random edge. He wears a Santa hat through December unless Jewish mode is on.</p></div><p class="note" style="margin-top:12px">${esc(syncNote)}.</p></section></div>`;
+ <div class="card" style="margin-top:14px"><label class="tog"><input type="checkbox" data-set="ham" ${S.settings.ham?'checked':''}> Teddy the hamster drops in now and then</label><p class="note">Every few minutes, from a random edge. He reacts to your own turns too: big plays, rearrangements, opening, draws. He wears a Santa hat through December unless Jewish mode is on.</p></div><p class="note" style="margin-top:12px">${esc(syncNote)}.</p></section></div>`;
  const ev=document.getElementById('ev'),evd=document.getElementById('evd');
  V.querySelectorAll('[data-set]').forEach(c=>c.onchange=()=>{S.settings[c.dataset.set]=c.checked?1:0;save();render();if(c.dataset.set==='ham'&&c.checked)ham('idle','Squeak! Reporting for duty.',1)});
  ev.onchange=()=>{S.profile.event=ev.value.slice(0,60)||'Rummikub Championship';save();render()};evd.onchange=()=>{S.profile.date=evd.value;S.profile.userDate=1;save();render()}}
@@ -606,17 +626,17 @@ function turnInfo(){const P=me(),h=G.snap.hand,t=G.snap.table;if(!P.opened){cons
 function keepRev(after,pool){const P=me();G.rev.push({li:G.log.length-1,table:G.snap.table,hand:G.snap.hand,opened:G.wasOpen,cnt:G.players.map(p=>p.hand.length),op:G.players.map(p=>p.opened),pool,after})}
 function commitHuman(kind){const P=me(),played=G.snap.hand.filter(id=>!P.hand.includes(id)),ti=turnInfo(),best=Math.max(ti.best,played.length);G.wasOpen=P.opened;
  G.log.push({p:0,k:kind,ids:played,v:played.reduce((a,id)=>a+tval(id),0),sec:Math.round(elapsed()),m:manipulated()?1:0,best,cat:ti.cat});
- const cnt=G.players.map(p=>p.hand.length);keepRev({table:G.table.map(s=>[...s]),hand:[...P.hand]},G.pool.length);G.rev[G.rev.length-1].cnt=cnt;
+ const cnt=G.players.map(p=>p.hand.length);keepRev({table:G.table.map(s=>[...s]),hand:[...P.hand]},G.pool.length);G.rev[G.rev.length-1].cnt=cnt;if(P.hand.length)hamMove(G.log[G.log.length-1]);
  P.opened=true;G.passes=0;G.sel=[];G.hl=[];G.shown=[];G.fresh=[];G.recent=[];if(!P.hand.length)return finish(0,'out');nextTurn()}
 function humanDraw(kind){const P=me();const ti=turnInfo(),best=ti.best,miss=best>0?1:0,pool0=G.pool.length;G.wasOpen=P.opened;ACTG.undo();let n=kind==='timeout'&&G.changed?G.pen:1;const got=[];
  for(let i=0;i<n&&G.pool.length;i++){const id=G.pool.pop();P.hand.push(id);got.push(id)}
  if(!got.length)G.passes++;else G.passes=0;
- G.log.push({p:0,k:got.length?kind:'pass',ids:[],n:got.length,sec:Math.round(elapsed()),miss,best,cat:ti.cat});keepRev(null,pool0);G.fresh=got;G.recent=[...got];G.hl=[];G.shown=[];if(kind==='draw'&&Math.random()<.06)ham('draw');nextTurn()}
+ G.log.push({p:0,k:got.length?kind:'pass',ids:[],n:got.length,sec:Math.round(elapsed()),miss,best,cat:ti.cat});keepRev(null,pool0);G.fresh=got;G.recent=[...got];G.hl=[];G.shown=[];hamMove(G.log[G.log.length-1]);nextTurn()}
 function timeout(){if(G.mode!=='game'||G.tmo)return;G.tmo=1;const err=checkTurn();if(!err){commitHuman('play');return}
  G.changed=G.snap.hand.length!==me().hand.length||G.loose.length||manipulated()||JSON.stringify(G.table)!==JSON.stringify(G.snap.table);humanDraw('timeout');G.changed=false}
 function nextTurn(){clearInterval(tick);const n=G.players.length;if(G.passes>=n)return finish(-1,'blocked');if(G.log.length>800)return finish(-1,'blocked');
  G.turn=(G.turn+1)%n;const P=G.players[G.turn];
- if(P.ai){const gid=G.id;draw();setTimeout(()=>{if(!G||G.id!==gid||G.over)return;aiPlay(G.turn);const Q=G.players[G.turn];if(!Q.hand.length)return finish(G.turn,'out');if(G.fresh.length>=6&&Math.random()<.2)ham('idle',Q.name+' just dropped '+G.fresh.length+' tiles. Rude.');nextTurn()},S.settings.fast?250:850)}
+ if(P.ai){const gid=G.id;draw();setTimeout(()=>{if(!G||G.id!==gid||G.over)return;aiPlay(G.turn);const Q=G.players[G.turn];if(!Q.hand.length)return finish(G.turn,'out');if(G.fresh.length>=6&&Math.random()<.2)ham('idle',Q.name+' just dropped '+G.fresh.length+' tiles. Rude.');else if(Q.hand.length<=2&&Math.random()<.5)ham('idle',Q.name+' is down to '+Q.hand.length+'. Get your big tiles on the table!');nextTurn()},S.settings.fast?250:850)}
  else{startHuman();draw()}}
 function aiPlay(p){const P=G.players[p],lvl=G.level;let placed=[],kept=[];
  if(!P.opened){let r=solve(P.hand,'value');if(lvl===3&&!G.fastSim&&r.value>=G.meld){const r2=solve(P.hand,'tiles');if(r2.value>=G.meld&&r2.tiles>r.tiles)r=r2}if(r.value>=G.meld){G.table.push(...r.sets);const u=new Set(r.sets.flat());placed.push(...u);P.hand=P.hand.filter(id=>!u.has(id));P.opened=true}}
