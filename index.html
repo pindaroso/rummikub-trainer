@@ -261,7 +261,7 @@ section:nth-of-type(4n+2)>h2::before{background:var(--cB)}section:nth-of-type(4n
 #ham{position:fixed;z-index:15;display:flex;align-items:flex-end;pointer-events:none;visibility:hidden;transition:transform .55s cubic-bezier(.3,1.5,.5,1),visibility 0s .55s}
 #ham svg{width:96px;height:96px;flex:none;overflow:visible}
 #ham:not(.xmas) .xm{display:none}
-#ham p{margin:0;max-width:min(200px,52vw);background:#fffef8;color:#1b1b1b;border:2px solid #1b1b1b;border-radius:14px;padding:7px 10px;font-size:14px;font-weight:500;line-height:1.25;box-shadow:0 3px 0 #0005}
+#ham p{margin:0;max-width:min(250px,64vw);background:#fffef8;color:#1b1b1b;border:2px solid #1b1b1b;border-radius:14px;padding:7px 10px;font-size:14px;font-weight:500;line-height:1.25;box-shadow:0 3px 0 #0005}
 #ham p:empty{display:none}
 #ham.hr{right:-12px;top:var(--y);transform:translateX(110%)}
 #ham.hr p{margin:0 -2px 34px 8px;border-bottom-right-radius:3px}
@@ -486,38 +486,38 @@ function streak(){let n=0,d=new Date(),k=0;const act=x=>{const y=S.days[today(x)
 function daysLeft(){const p=S.profile.date;if(!p)return null;const[y,m,dd]=p.split('-').map(Number);const t=new Date(y,m-1,dd),n=new Date();n.setHours(0,0,0,0);return Math.round((t-n)/864e5)}
 
 /* ---------- Teddy the hamster: occasional cameo, never blocks a tap ---------- */
-const HQ={idle:['Squeak. Carry on.','I counted the tiles. Twice. Still 106.','Is that a sunflower seed? No. It\'s an orange 1.','Runs of four or more. That\'s where the loose tiles live.','I keep a joker in my cheek for emergencies.','Don\'t mind me. Moral support only.','Hydrate. Then split a run.','Two of every tile. I checked my pouches.','I tried to play a sunflower seed. Not a valid set, apparently.','Psst. I can see the pool from here. I\'m not telling.','If I stand very still I look like a 13.','Fun fact: I am 40% cheek.','I organised your rack by tastiness. You\'re welcome.','*tiny yawn*','Have you considered a run of naps?','I\'m not hiding a tile. This is just my shape.'],
- win:['RUMMIKUB! *happy wheel noises*','You went out! I\'m doing a little spin.','Champion stuff. I\'d clap but my arms are short.'],
- lose:['We don\'t talk about that one. Seed?','They got lucky. I saw it. I\'m a witness.','Shake it off. Even my wheel squeaks sometimes.'],
- draw:['Drawing? Bold. I\'d have eaten the tile.','The pool giveth. Mostly it giveth 2s.','Another one for the cheek pouch.'],
- xmas:['Ho ho ho. That means "draw" in hamster.','I asked Santa for a joker. And a seed. Mostly the seed.','All I want for Christmas is a run of five.','Jingle bells, tiles in shells... I\'m workshopping it.','On the first day of Christmas my rack gave to me: a black 1.','Mistletoe is not a valid set. I checked.','I\'m on the nice list. I only stole one joker.','Deck the halls with groups of 10s.','This hat is 30% of my body weight.'],
- nice:['Solved! Big brain, tiny paws.','Tidy. I approve.','That one deserves a seed.']};
+const HQ={idle:["I'm not hiding a tile in my cheek. Why would you say that. You didn't say that. Somebody was GOING to.","I counted the tiles. 107. There's 106. So one of them is me. I counted myself. That's allowed.","I organised your rack by which ones I'd eat first. I'm not telling you the order. It's private.","Somebody told me a 1 can go after a 13. I believed him for SIX YEARS.","I'm just standing here. This is a normal place to stand. Everybody stands here.","I don't have a favourite tile. It's the orange 4. I'm not talking about it.","You know what's good? Runs. I said it. I'd say it at a wedding.","I had a seed for this. I had a seed and now I don't. Nobody look in my cheeks.","The table looks good. I didn't do anything. I want that on the record. I also want credit.","I'm very calm. Look how calm I am. I'm the calmest one here. ASK ANYONE.","I don't run on the wheel for fun. It's for work. I'm not going to say what the work is."],
+ win:["YOU WON. I'm fine. I'm being normal about it. I'm going to run on my wheel for nine hours.","RUMMIKUB! I knew it. I said it. Not out loud, but I said it in a way that counts.","You went out first and I screamed. It was a small scream. It was the biggest one I have."],
+ lose:["That one doesn't count. I don't know why yet. I'm going to find out why and then it won't count.","They got lucky and I'm going to say it to their face. I'm not. I'm going to think it at them really hard.","We lost. WE. I was helping. Nobody can prove I wasn't helping."],
+ draw:["You drew a tile. Good. Great. The pool has it out for us and I'm the only one brave enough to say so.","Another one for the rack. I'm not worried. Do I look worried? Don't answer that."],
+ xmas:["The hat is not too big. It's a normal hat. Everyone's being weird about the hat.","I asked Santa for a joker. He said no. I said that's not how this works. He said it is. It is.","I'm on the nice list. I checked. I checked eleven times. A nice person would check eleven times.","Mistletoe is not a valid set. I tried it. I tried it twice. They asked me to leave.","Deck the halls with groups of 10s. That's the song. I didn't change it. That's the song.","It's a scarf. It's a normal scarf. I'm not going to explain the scarf again."],
+ nice:["SOLVED. I was about to get it. I was one second away. You can't prove I wasn't.","You did the puzzle and I got so proud I had to sit down. I was already sitting. I sat down more."]};
 let hamT=0,hamLast=0;const pk=a=>a[Math.random()*a.length|0];
 /* kind picks the lines; txt overrides them; force skips the 90-second cooldown. Entrance, height, prop and whether he speaks are rolled fresh each time. */
 function ham(kind='idle',txt,force){if(!S.settings.ham)return;const el=document.getElementById('ham');if(!el||el.classList.contains('on'))return;const now=Date.now();if(!force&&now-hamLast<90000)return;hamLast=now;
  const idle=kind==='idle'&&!txt,mode=idle?pk(['r','r','l','l','b','b','t','t','k','run']):pk(['r','l','b','t']),quiet=mode==='run'||(mode==='k'&&Math.random()<.6)||(idle&&Math.random()<.25);
  const now0=new Date(),xm=!S.settings.jm&&(now0.getMonth()===11||(now0.getMonth()===0&&now0.getDate()===1));el.className='h'+mode+(Math.random()<.18?' seed':'')+(xm?' xmas':'');el.style.setProperty('--y',(14+Math.random()*44|0)+'%');el.style.setProperty('--x',(6+Math.random()*52|0)+'%');
  const n=document.getElementById('hamn');n.textContent=1+(Math.random()*13|0);n.style.fill=pk(['#1b1b1b','#d6141b','#1d55b8','#e57f00']);
- el.querySelector('p').textContent=quiet?(mode==='run'?pk(['wheee','zoom zoom','late for wheel practice','','']):''):txt||(xm&&kind==='win'&&Math.random()<.5?'Merry Rummikub! *jingles*':xm&&idle&&Math.random()<.6?pk(HQ.xmas):pk(HQ[kind]||HQ.idle));
- void el.offsetWidth;el.classList.add('on');clearTimeout(hamT);hamT=setTimeout(()=>el.classList.remove('on'),mode==='run'?3500:quiet?2600:4400)}
+ el.querySelector('p').textContent=quiet?(mode==='run'?pk(["I'M LATE",'not now','wheee','','']):''):txt||(xm&&kind==='win'&&Math.random()<.4?"MERRY RUMMIKUB. I jingled. I don't have bells. I don't know what jingled.":xm&&idle&&Math.random()<.6?pk(HQ.xmas):pk(HQ[kind]||HQ.idle));
+ void el.offsetWidth;el.classList.add('on');clearTimeout(hamT);hamT=setTimeout(()=>el.classList.remove('on'),mode==='run'?3500:quiet?2600:Math.min(9500,3200+60*el.querySelector('p').textContent.length))}
 /* Teddy watches the player's own turns: l is the log entry just written (tiles played, the biggest play available, rearranged or not, seconds). First line whose dice roll passes is spoken. */
 function hamMove(l){if(!G||G.mode!=='game')return;const P=me(),mine=G.log.filter(x=>x.p===0),n=l.ids.length,tour=G.tour,l3=mine.slice(-3),c=[];
  if(l.k==='play'){
-  if(!G.wasOpen)c.push([.8,1,pk(['You\'re open! The whole table is yours now.','Opened! I did a tiny fist pump. Tiny fists.'])]);
-  if(P.hand.length<=3)c.push([.8,1,pk([P.hand.length+' left! I can\'t watch. I\'m watching.','So close. I\'m holding my breath and also a seed.'])]);
-  if(l.ids.some(id=>id>=104))c.push([.5,0,pk(['Joker on the table! Bold. I respect it.','You played the joker. May it serve you well.'])]);
-  if(n>=l.best&&l.m&&n>=2)c.push([.6,0,pk(['Table surgery AND the biggest play. Show-off. I love it.','You rearranged that like a pro. Paws up.'])]);
-  if(n>=l.best&&n>=4)c.push([.7,0,pk([n+' tiles in one go! I felt that in my cheeks.','That was the biggest play on the board. '+n+' tiles. Chef\'s kiss.'])]);
-  if(l3.length===3&&l3.every(x=>x.k==='play'&&x.ids.length>=x.best))c.push([.5,0,'Three perfect turns in a row. I\'m framing this.']);
-  if(l.m)c.push([.3,0,pk(['Ooh, a rearrangement. Tidy.','You moved the table around. I like the new layout.'])]);
-  if(l.sec<=8&&n>=2&&G.limit)c.push([.3,0,'That was quick. You planned on their time, didn\'t you. Clever.']);
-  if(n<l.best&&!tour)c.push([.3,0,pk(['Good play. There was a little more hiding in there; the review will show you.','Solid. Psst: '+(l.best-n)+' more could have gone down. We\'ll look at it later.'])]);
-  if(n>=l.best)c.push([.12,0,pk(['That was the max. Nicely seen.','Best play available. I checked.'])])}
+  if(!G.wasOpen)c.push([.8,1,pk(["You OPENED. The whole table is ours now. Yours. I said yours.","You're open! I did a fist pump so hard I fell over. I'm fine. I'm on the floor but I'm fine."])]);
+  if(P.hand.length<=3)c.push([.8,1,pk([P.hand.length+" left. I'm not nervous. YOU'RE nervous. Nobody's nervous. Why is it so hot in here.","So close. I can't look. I'm looking. I'm looking with one eye. That's the deal I made."])]);
+  if(l.ids.some(id=>id>=104))c.push([.5,0,pk(["You played the JOKER. Out loud. In front of everybody. I respect it so much I'm upset.","The joker's on the table. I'm not going to eat it. I want that written down."])]);
+  if(n>=l.best&&l.m&&n>=2)c.push([.6,0,pk(["You rearranged the table AND played the max. You can't just be that good. There's supposed to be a form.","That was table surgery. I'd shake your hand but my arms are too short. Worst day of my life. Great play."])]);
+  if(n>=l.best&&n>=4)c.push([.7,0,pk([n+" tiles. "+n+"! I'm going to tell my wheel about this. My wheel doesn't care. I'll MAKE it care.","That was the biggest play on the board. I checked. I checked so hard I pulled something."])]);
+  if(l3.length===3&&l3.every(x=>x.k==='play'&&x.ids.length>=x.best))c.push([.5,0,"Three perfect turns in a row. I'm framing it. I don't own a frame. I'm buying a frame TODAY."]);
+  if(l.m)c.push([.3,0,pk(["Ooh, you moved the table around. I was going to suggest that. I wasn't. But I love it.","A rearrangement! Tidy. I'm not jealous. Who said jealous."])]);
+  if(l.sec<=8&&n>=2&&G.limit)c.push([.3,0,"That was SO fast. You planned it on their time. That's legal. I looked it up. I was scared it wasn't."]);
+  if(n<l.best&&!tour)c.push([.3,0,pk(["Good play! There was "+(l.best-n)+" more in there. That's not on you. That's on the table. The table was being sneaky.","Solid. There was a little more hiding. I didn't see it either. I did see it. I didn't want to make it weird."])]);
+  if(n>=l.best)c.push([.12,0,"That was the max. I checked. Nobody asked me to check. I check everything now. It's my whole thing."])}
  else{
-  if(l.k==='timeout')c.push([.7,1,pk(['The clock is rude. Deep breath. Next turn is yours.','Time got us. Bank the easy play first next time. You\'ve got this.'])]);
-  if(l3.length===3&&l3.every(x=>x.k!=='play'))c.push([.6,0,'Three draws running. The pool owes you a nice one.']);
-  if(l.miss&&!tour)c.push([.35,0,pk(['No shame in drawing. Psst: there was a play in there. Hint knows.','Drawing is fine! There was something on the table though. Next time, squint.'])]);
-  if(!l.miss&&!tour&&G.wasOpen)c.push([.25,0,pk(['Nothing was there. I looked too. Good draw.','Right call: no play existed. Even I couldn\'t find one.'])]);
+  if(l.k==='timeout')c.push([.7,1,pk(["The clock did that. Not you. The CLOCK. I'm going to have a word with the clock. I don't know where it lives.","Time ran out and that's fine. Bank the easy play first next time. I'm not mad. I'm mad at the clock."])]);
+  if(l3.length===3&&l3.every(x=>x.k!=='play'))c.push([.6,0,"Three draws in a row. The pool has it out for you. I'm going to say something. I'm not going to say something."]);
+  if(l.miss&&!tour)c.push([.35,0,pk(["Drawing is fine! There was a play in there. I'm not being a guy about it. Hint knows. Ask Hint. I'm leaving.","No shame. There was something on the table though. I only saw it because I stare. I stare. It's a problem."])]);
+  if(!l.miss&&!tour&&G.wasOpen)c.push([.25,0,pk(["Nothing was there. I looked. I looked under the tiles. You're not supposed to do that. Good draw.","Right call. No play existed. I said there was one earlier. There wasn't. I'm not taking it back."])]);
   c.push([.08,0,pk(HQ.draw)])}
  for(const[p,f,t]of c)if(Math.random()<p){ham('idle',t,f);return}}
 const hamNext=()=>setTimeout(()=>{if(!document.hidden&&!SH.innerHTML)ham();hamNext()},(4+Math.random()*8)*60000);hamNext();
@@ -555,7 +555,7 @@ function vToday(){const dl=daysLeft(),[ph,phd]=phase(dl),d=S.days[today()]||{},r
  ${jm?`<label class="tog"><input type="checkbox" data-set="hebnum" ${S.settings.hebnum?'checked':''}> Hebrew numerals on tiles (א to יג)</label><label class="tog"><input type="checkbox" data-set="shabbat" ${S.settings.shabbat?'checked':''}> Keep Shabbat and festivals as rest days</label><p class="note">Adds the Hebrew date and festival greetings. Rest days never break your streak. They follow the calendar date; the day itself begins the evening before.</p>`:''}</div>
  <div class="card" style="margin-top:14px"><label class="tog"><input type="checkbox" data-set="ham" ${S.settings.ham?'checked':''}> Teddy the hamster drops in now and then</label><p class="note">Every few minutes, from a random edge. He reacts to your own turns too: big plays, rearrangements, opening, draws. He wears a Santa hat through December unless Jewish mode is on.</p></div><p class="note" style="margin-top:12px">${esc(syncNote)}.</p></section></div>`;
  const ev=document.getElementById('ev'),evd=document.getElementById('evd');
- V.querySelectorAll('[data-set]').forEach(c=>c.onchange=()=>{S.settings[c.dataset.set]=c.checked?1:0;save();render();if(c.dataset.set==='ham'&&c.checked)ham('idle','Squeak! Reporting for duty.',1)});
+ V.querySelectorAll('[data-set]').forEach(c=>c.onchange=()=>{S.settings[c.dataset.set]=c.checked?1:0;save();render();if(c.dataset.set==='ham'&&c.checked)ham('idle',"I'm here. I was always here. Nobody was looking at the right spot.",1)});
  ev.onchange=()=>{S.profile.event=ev.value.slice(0,60)||'Rummikub Championship';save();render()};evd.onchange=()=>{S.profile.date=evd.value;S.profile.userDate=1;save();render()}}
 
 /* ---------- GAME ENGINE ---------- */
@@ -636,7 +636,7 @@ function timeout(){if(G.mode!=='game'||G.tmo)return;G.tmo=1;const err=checkTurn(
  G.changed=G.snap.hand.length!==me().hand.length||G.loose.length||manipulated()||JSON.stringify(G.table)!==JSON.stringify(G.snap.table);humanDraw('timeout');G.changed=false}
 function nextTurn(){clearInterval(tick);const n=G.players.length;if(G.passes>=n)return finish(-1,'blocked');if(G.log.length>800)return finish(-1,'blocked');
  G.turn=(G.turn+1)%n;const P=G.players[G.turn];
- if(P.ai){const gid=G.id;draw();setTimeout(()=>{if(!G||G.id!==gid||G.over)return;aiPlay(G.turn);const Q=G.players[G.turn];if(!Q.hand.length)return finish(G.turn,'out');if(G.fresh.length>=6&&Math.random()<.2)ham('idle',Q.name+' just dropped '+G.fresh.length+' tiles. Rude.');else if(Q.hand.length<=2&&Math.random()<.5)ham('idle',Q.name+' is down to '+Q.hand.length+'. Get your big tiles on the table!');nextTurn()},S.settings.fast?250:850)}
+ if(P.ai){const gid=G.id;draw();setTimeout(()=>{if(!G||G.id!==gid||G.over)return;aiPlay(G.turn);const Q=G.players[G.turn];if(!Q.hand.length)return finish(G.turn,'out');if(G.fresh.length>=6&&Math.random()<.2)ham('idle',Q.name+" dropped "+G.fresh.length+" tiles. "+G.fresh.length+". You can't just DO that. There should be a rule. I'm going to make a rule. I don't know how.");else if(Q.hand.length<=2&&Math.random()<.5)ham('idle',Q.name+" has "+Q.hand.length+" left. Get your big tiles down. I'm not panicking. This is my regular voice.");nextTurn()},S.settings.fast?250:850)}
  else{startHuman();draw()}}
 function aiPlay(p){const P=G.players[p],lvl=G.level;let placed=[],kept=[];
  if(!P.opened){let r=solve(P.hand,'value');if(lvl===3&&!G.fastSim&&r.value>=G.meld){const r2=solve(P.hand,'tiles');if(r2.value>=G.meld&&r2.tiles>r.tiles)r=r2}if(r.value>=G.meld){G.table.push(...r.sets);const u=new Set(r.sets.flat());placed.push(...u);P.hand=P.hand.filter(id=>!u.has(id));P.opened=true}}
