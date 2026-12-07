@@ -258,13 +258,33 @@ section:nth-of-type(4n+2)>h2::before{background:var(--cB)}section:nth-of-type(4n
 .cols i{display:block;width:100%;max-width:38px;min-height:3px;border-radius:5px 5px 0 0;background:var(--cB)}
 .cols div:last-child i{background:var(--pri)}
 /* Teddy the hamster */
-#ham{position:fixed;right:0;top:32%;z-index:15;display:flex;align-items:flex-end;pointer-events:none;transform:translateX(105%);transition:transform .55s cubic-bezier(.3,1.5,.5,1)}
-#ham.on{transform:none}
-#ham svg{width:96px;height:96px;flex:none;margin-right:-12px}
+#ham{position:fixed;z-index:15;display:flex;align-items:flex-end;pointer-events:none;visibility:hidden;transition:transform .55s cubic-bezier(.3,1.5,.5,1),visibility 0s .55s}
+#ham svg{width:96px;height:96px;flex:none;overflow:visible}
+#ham:not(.xmas) .xm{display:none}
+#ham p{margin:0;max-width:min(200px,52vw);background:#fffef8;color:#1b1b1b;border:2px solid #1b1b1b;border-radius:14px;padding:7px 10px;font-size:14px;font-weight:500;line-height:1.25;box-shadow:0 3px 0 #0005}
+#ham p:empty{display:none}
+#ham.hr{right:-12px;top:var(--y);transform:translateX(110%)}
+#ham.hr p{margin:0 -2px 34px 8px;border-bottom-right-radius:3px}
+#ham.hl{left:-12px;top:var(--y);flex-direction:row-reverse;transform:translateX(-110%)}
+#ham.hl p{margin:0 8px 34px -2px;border-bottom-left-radius:3px}
+#ham.hb{left:var(--x);bottom:-20px;flex-direction:column;align-items:center;gap:2px;transform:translateY(130%)}
+#ham.ht{left:var(--x);top:-16px;flex-direction:column-reverse;align-items:center;gap:2px;transform:translateY(-130%)}
+#ham.ht svg{rotate:180deg}
+#ham.hk{right:-34px;bottom:18%;transform:translate(120%,40%) rotate(-30deg)}
+#ham.hk p{margin:0 0 50px 0;rotate:30deg}
+#ham.hrun{left:0;bottom:calc(62px + env(safe-area-inset-bottom));transform:translateX(-140px);transition:none}
+#ham.hrun svg{width:64px;height:64px}
+#ham.on{visibility:visible;transform:none;transition:transform .55s cubic-bezier(.3,1.5,.5,1)}
+#ham.hk.on{transform:rotate(-30deg)}
+#ham.hrun.on{transition:none;animation:hamrun 3.4s linear forwards}
 #ham.on svg{animation:hamw 1.1s ease-in-out infinite}
+#ham.hrun.on svg{animation:hamw .28s ease-in-out infinite}
+#ham.on .e{transform-box:fill-box;transform-origin:center;animation:hamb 3.1s infinite}
+#ham.seed .tl,#ham:not(.seed) .sd{display:none}
 @keyframes hamw{50%{transform:rotate(-6deg) translateY(-3px)}}
-#ham p{margin:0 -2px 34px 8px;max-width:min(200px,52vw);background:#fffef8;color:#1b1b1b;border:2px solid #1b1b1b;border-radius:14px 14px 3px 14px;padding:7px 10px;font-size:14px;font-weight:500;line-height:1.25;box-shadow:0 3px 0 #0005}
-@media (prefers-reduced-motion:reduce){.mas,.rackbar .t,.shout span{animation:none}#ham{transition:none}#ham.on svg{animation:none}}
+@keyframes hamb{0%,90%,100%{transform:scaleY(1)}95%{transform:scaleY(.08)}}
+@keyframes hamrun{to{transform:translateX(calc(100vw + 140px))}}
+@media (prefers-reduced-motion:reduce){.mas,.rackbar .t,.shout span{animation:none}#ham,#ham.on{transition:none}#ham.on svg,#ham.on .e{animation:none}#ham.hrun.on{animation-duration:6s}}
 @media(max-width:600px){.hbar{grid-template-columns:6.5em minmax(0,1fr) 3em}table{font-size:13px}}
 </style>
 </head>
@@ -280,7 +300,7 @@ section:nth-of-type(4n+2)>h2::before{background:var(--cB)}section:nth-of-type(4n
 </nav>
 </div>
 <div id="sheet"></div>
-<div id="ham" aria-hidden="true"><p></p><svg viewBox="0 0 120 120"><circle cx="33" cy="30" r="12" fill="#e9b872" stroke="#8a5a2b" stroke-width="2.5"/><circle cx="33" cy="31" r="6" fill="#f6a5a0"/><circle cx="87" cy="30" r="12" fill="#e9b872" stroke="#8a5a2b" stroke-width="2.5"/><circle cx="87" cy="31" r="6" fill="#f6a5a0"/><path d="M60 21c-9-8-20-3-21 6-10 0-17 9-14 18-9 5-10 17-3 23-5 8-1 19 8 21 2 9 12 13 20 9 6 5 14 5 20 0 8 4 18 0 20-9 9-2 13-13 8-21 7-6 6-18-3-23 3-9-4-18-14-18-1-9-12-14-21-6z" fill="#e9b872" stroke="#8a5a2b" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="60" cy="66" rx="28" ry="25" fill="#fff4de"/><path d="M52 24q4-9 8-2q4-7 8 2" fill="#f3cf9a" stroke="#8a5a2b" stroke-width="2" stroke-linejoin="round"/><ellipse cx="37" cy="67" rx="8" ry="6" fill="#f6a5a0" opacity=".65"/><ellipse cx="83" cy="67" rx="8" ry="6" fill="#f6a5a0" opacity=".65"/><circle cx="47" cy="53" r="5.5" fill="#1b1b1b"/><circle cx="73" cy="53" r="5.5" fill="#1b1b1b"/><circle cx="49" cy="51" r="1.9" fill="#fff"/><circle cx="75" cy="51" r="1.9" fill="#fff"/><ellipse cx="60" cy="62" rx="3.6" ry="2.6" fill="#e8736f"/><path d="M60 65v3q-4 5-8 1M60 68q4 5 8 1" fill="none" stroke="#8a5a2b" stroke-width="2" stroke-linecap="round"/><path d="M30 60l-12-3M30 65l-12 2M90 60l12-3M90 65l12 2" stroke="#8a5a2b" stroke-width="1.3" stroke-linecap="round"/><rect x="48" y="79" width="24" height="31" rx="4.5" fill="#fffef8" stroke="#d8ccb0" stroke-width="2"/><text x="60" y="102" text-anchor="middle" style="font:800 21px Rubik,sans-serif;fill:#d6141b;stroke:none">7</text><ellipse cx="46" cy="89" rx="6.5" ry="5" fill="#f3cf9a" stroke="#8a5a2b" stroke-width="2"/><ellipse cx="74" cy="89" rx="6.5" ry="5" fill="#f3cf9a" stroke="#8a5a2b" stroke-width="2"/></svg></div>
+<div id="ham" aria-hidden="true"><p></p><svg viewBox="0 0 120 120"><circle cx="33" cy="30" r="12" fill="#e9b872" stroke="#8a5a2b" stroke-width="2.5"/><circle cx="33" cy="31" r="6" fill="#f6a5a0"/><circle cx="87" cy="30" r="12" fill="#e9b872" stroke="#8a5a2b" stroke-width="2.5"/><circle cx="87" cy="31" r="6" fill="#f6a5a0"/><path d="M60 21c-9-8-20-3-21 6-10 0-17 9-14 18-9 5-10 17-3 23-5 8-1 19 8 21 2 9 12 13 20 9 6 5 14 5 20 0 8 4 18 0 20-9 9-2 13-13 8-21 7-6 6-18-3-23 3-9-4-18-14-18-1-9-12-14-21-6z" fill="#e9b872" stroke="#8a5a2b" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="60" cy="66" rx="28" ry="25" fill="#fff4de"/><path d="M52 24q4-9 8-2q4-7 8 2" fill="#f3cf9a" stroke="#8a5a2b" stroke-width="2" stroke-linejoin="round"/><ellipse cx="37" cy="67" rx="8" ry="6" fill="#f6a5a0" opacity=".65"/><ellipse cx="83" cy="67" rx="8" ry="6" fill="#f6a5a0" opacity=".65"/><g class="xm"><path d="M38 21C42 2 64-6 95 7c-8 1-13 6-14 14z" fill="#d6141b" stroke="#8a0d12" stroke-width="2" stroke-linejoin="round"/><rect x="33" y="17" width="54" height="12" rx="6" fill="#fff" stroke="#cfc8ba" stroke-width="1.5"/><circle cx="97" cy="8" r="6.5" fill="#fff" stroke="#cfc8ba" stroke-width="1.5"/><path d="M36 84q24 10 48 0" fill="none" stroke="#18804a" stroke-width="7" stroke-linecap="round"/><path d="M36 84q24 10 48 0" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 7" stroke-linecap="round"/></g><circle class="e" cx="47" cy="53" r="5.5" fill="#1b1b1b"/><circle class="e" cx="73" cy="53" r="5.5" fill="#1b1b1b"/><circle cx="49" cy="51" r="1.9" fill="#fff"/><circle cx="75" cy="51" r="1.9" fill="#fff"/><ellipse cx="60" cy="62" rx="3.6" ry="2.6" fill="#e8736f"/><path d="M60 65v3q-4 5-8 1M60 68q4 5 8 1" fill="none" stroke="#8a5a2b" stroke-width="2" stroke-linecap="round"/><path d="M30 60l-12-3M30 65l-12 2M90 60l12-3M90 65l12 2" stroke="#8a5a2b" stroke-width="1.3" stroke-linecap="round"/><g class="tl"><rect x="48" y="79" width="24" height="31" rx="4.5" fill="#fffef8" stroke="#d8ccb0" stroke-width="2"/><text id="hamn" x="60" y="102" text-anchor="middle" style="font:800 19px Rubik,sans-serif;fill:#d6141b;stroke:none">7</text></g><g class="sd"><path d="M60 78c9 8 9 24 0 33c-9-9-9-25 0-33z" fill="#3a3028" stroke="#1b1b1b" stroke-width="1.5"/><path d="M60 82v25M56 87q-2 9 1 17M64 87q2 9-1 17" fill="none" stroke="#efe6d2" stroke-width="1.6" stroke-linecap="round"/></g><ellipse cx="46" cy="89" rx="6.5" ry="5" fill="#f3cf9a" stroke="#8a5a2b" stroke-width="2"/><ellipse cx="74" cy="89" rx="6.5" ry="5" fill="#f3cf9a" stroke="#8a5a2b" stroke-width="2"/></svg></div>
 <script>
 {
 /* ---------- tiles & rules engine ---------- */
@@ -451,6 +471,7 @@ let syncNote='Saved on this device';
 const mark=k=>{const d=today();S.days[d]=S.days[d]||{};S.days[d][k]=(S.days[d][k]||0)+1};
 const CAT={open:'Opening',simple:'Simple plays',run:'Run rearrangements',group:'Group rearrangements',joker:'Joker frees'},STY={dump:'played everything it could',hold:'held tiles back for a big finish',joker:'sat on its jokers'};
 const face=(m='smile',c='')=>`<svg class="mas ${c}" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="17" fill="#fffef8" stroke="#d6141b" stroke-width="4"/><circle cx="14" cy="16" r="2.6" fill="#1b1b1b"/>${m==='wink'?'<path d="M23 16h6" stroke="#1b1b1b" stroke-width="3" stroke-linecap="round"/>':'<circle cx="26" cy="16" r="2.6" fill="#1b1b1b"/>'}<path d="${m==='sad'?'M12 28q8-7 16 0':'M11 23q9 10 18 0'}" fill="none" stroke="#1b1b1b" stroke-width="3.4" stroke-linecap="round"/></svg>`;
+const CAST=['🦊 Fig','🐧 Pip','🦉 Olive','🐸 Bao','🐰 Clover','🐼 Mochi','🦔 Hazel','🐱 Miso','🐻 Bruno','🦦 Otis','🐢 Sage','🐿️ Nutmeg','🐨 Koa','🦆 Waddles'];
 const LV=['Casual','Club','Champion','World class'],LR=[1000,1300,1600,1850];
 const rating=()=>Math.round(1200+S.games.reduce((a,g)=>a+(g.dr||0),0));
 function hdate(d){try{const o={};new Intl.DateTimeFormat('en-u-ca-hebrew',{day:'numeric',month:'long',year:'numeric'}).formatToParts(d).forEach(x=>o[x.type]=x.value);return{day:+o.day,month:o.month,text:o.day+' '+o.month+' '+o.year}}catch(e){return null}}
@@ -465,15 +486,21 @@ function streak(){let n=0,d=new Date(),k=0;const act=x=>{const y=S.days[today(x)
 function daysLeft(){const p=S.profile.date;if(!p)return null;const[y,m,dd]=p.split('-').map(Number);const t=new Date(y,m-1,dd),n=new Date();n.setHours(0,0,0,0);return Math.round((t-n)/864e5)}
 
 /* ---------- Teddy the hamster: occasional cameo, never blocks a tap ---------- */
-const HQ={idle:['Squeak. Carry on.','I counted the tiles. Twice. Still 106.','Is that a sunflower seed? No. It\'s an orange 1.','Runs of four or more. That\'s where the loose tiles live.','I keep a joker in my cheek for emergencies.','Don\'t mind me. Moral support only.','Hydrate. Then split a run.','Two of every tile. I checked my pouches.'],
+const HQ={idle:['Squeak. Carry on.','I counted the tiles. Twice. Still 106.','Is that a sunflower seed? No. It\'s an orange 1.','Runs of four or more. That\'s where the loose tiles live.','I keep a joker in my cheek for emergencies.','Don\'t mind me. Moral support only.','Hydrate. Then split a run.','Two of every tile. I checked my pouches.','I tried to play a sunflower seed. Not a valid set, apparently.','Psst. I can see the pool from here. I\'m not telling.','If I stand very still I look like a 13.','Fun fact: I am 40% cheek.','I organised your rack by tastiness. You\'re welcome.','*tiny yawn*','Have you considered a run of naps?','I\'m not hiding a tile. This is just my shape.'],
  win:['RUMMIKUB! *happy wheel noises*','You went out! I\'m doing a little spin.','Champion stuff. I\'d clap but my arms are short.'],
  lose:['We don\'t talk about that one. Seed?','They got lucky. I saw it. I\'m a witness.','Shake it off. Even my wheel squeaks sometimes.'],
  draw:['Drawing? Bold. I\'d have eaten the tile.','The pool giveth. Mostly it giveth 2s.','Another one for the cheek pouch.'],
+ xmas:['Ho ho ho. That means "draw" in hamster.','I asked Santa for a joker. And a seed. Mostly the seed.','All I want for Christmas is a run of five.','Jingle bells, tiles in shells... I\'m workshopping it.','On the first day of Christmas my rack gave to me: a black 1.','Mistletoe is not a valid set. I checked.','I\'m on the nice list. I only stole one joker.','Deck the halls with groups of 10s.','This hat is 30% of my body weight.'],
  nice:['Solved! Big brain, tiny paws.','Tidy. I approve.','That one deserves a seed.']};
-let hamT=0;
-function ham(kind='idle',txt){if(!S.settings.ham)return;const el=document.getElementById('ham');if(!el||el.classList.contains('on'))return;const q=HQ[kind]||HQ.idle;
- el.querySelector('p').textContent=txt||q[Math.random()*q.length|0];el.classList.add('on');clearTimeout(hamT);hamT=setTimeout(()=>el.classList.remove('on'),4300)}
-setInterval(()=>{if(!document.hidden&&!SH.innerHTML&&Math.random()<.3)ham()},45000);
+let hamT=0,hamLast=0;const pk=a=>a[Math.random()*a.length|0];
+/* kind picks the lines; txt overrides them; force skips the 90-second cooldown. Entrance, height, prop and whether he speaks are rolled fresh each time. */
+function ham(kind='idle',txt,force){if(!S.settings.ham)return;const el=document.getElementById('ham');if(!el||el.classList.contains('on'))return;const now=Date.now();if(!force&&now-hamLast<90000)return;hamLast=now;
+ const idle=kind==='idle'&&!txt,mode=idle?pk(['r','r','l','l','b','b','t','t','k','run']):pk(['r','l','b','t']),quiet=mode==='run'||(mode==='k'&&Math.random()<.6)||(idle&&Math.random()<.25);
+ const now0=new Date(),xm=!S.settings.jm&&(now0.getMonth()===11||(now0.getMonth()===0&&now0.getDate()===1));el.className='h'+mode+(Math.random()<.18?' seed':'')+(xm?' xmas':'');el.style.setProperty('--y',(14+Math.random()*44|0)+'%');el.style.setProperty('--x',(6+Math.random()*52|0)+'%');
+ const n=document.getElementById('hamn');n.textContent=1+(Math.random()*13|0);n.style.fill=pk(['#1b1b1b','#d6141b','#1d55b8','#e57f00']);
+ el.querySelector('p').textContent=quiet?(mode==='run'?pk(['wheee','zoom zoom','late for wheel practice','','']):''):txt||(xm&&kind==='win'&&Math.random()<.5?'Merry Rummikub! *jingles*':xm&&idle&&Math.random()<.6?pk(HQ.xmas):pk(HQ[kind]||HQ.idle));
+ void el.offsetWidth;el.classList.add('on');clearTimeout(hamT);hamT=setTimeout(()=>el.classList.remove('on'),mode==='run'?3500:quiet?2600:4400)}
+const hamNext=()=>setTimeout(()=>{if(!document.hidden&&!SH.innerHTML)ham();hamNext()},(4+Math.random()*8)*60000);hamNext();
 
 /* ---------- router ---------- */
 const V=document.getElementById('view'),SH=document.getElementById('sheet');
@@ -506,15 +533,15 @@ function vToday(){const dl=daysLeft(),[ph,phd]=phase(dl),d=S.days[today()]||{},r
  <section><div class="card"><h3>Jewish mode <span class="heb">מצב יהודי</span></h3><p class="small mut" style="margin:6px 0">Rummikub was born in a Jewish family workshop in Bat Yam. This mode plays it that way.</p>
  <label class="tog"><input type="checkbox" data-set="jm" ${jm?'checked':''}> Turn on Jewish mode</label>
  ${jm?`<label class="tog"><input type="checkbox" data-set="hebnum" ${S.settings.hebnum?'checked':''}> Hebrew numerals on tiles (א to יג)</label><label class="tog"><input type="checkbox" data-set="shabbat" ${S.settings.shabbat?'checked':''}> Keep Shabbat and festivals as rest days</label><p class="note">Adds the Hebrew date and festival greetings. Rest days never break your streak. They follow the calendar date; the day itself begins the evening before.</p>`:''}</div>
- <div class="card" style="margin-top:14px"><label class="tog"><input type="checkbox" data-set="ham" ${S.settings.ham?'checked':''}> Teddy the hamster drops in now and then</label></div><p class="note" style="margin-top:12px">${esc(syncNote)}.</p></section></div>`;
+ <div class="card" style="margin-top:14px"><label class="tog"><input type="checkbox" data-set="ham" ${S.settings.ham?'checked':''}> Teddy the hamster drops in now and then</label><p class="note">Every few minutes, from a random edge. He wears a Santa hat through December unless Jewish mode is on.</p></div><p class="note" style="margin-top:12px">${esc(syncNote)}.</p></section></div>`;
  const ev=document.getElementById('ev'),evd=document.getElementById('evd');
- V.querySelectorAll('[data-set]').forEach(c=>c.onchange=()=>{S.settings[c.dataset.set]=c.checked?1:0;save();render();if(c.dataset.set==='ham'&&c.checked)ham('idle','Squeak! Reporting for duty.')});
+ V.querySelectorAll('[data-set]').forEach(c=>c.onchange=()=>{S.settings[c.dataset.set]=c.checked?1:0;save();render();if(c.dataset.set==='ham'&&c.checked)ham('idle','Squeak! Reporting for duty.',1)});
  ev.onchange=()=>{S.profile.event=ev.value.slice(0,60)||'Rummikub Championship';save();render()};evd.onchange=()=>{S.profile.date=evd.value;S.profile.userDate=1;save();render()}}
 
 /* ---------- GAME ENGINE ---------- */
 let G=null,tick=0;
 function newGame(mode,opts={}){clearInterval(tick);const st=S.settings;
- if(mode==='game'){const T=opts.tour?S.tsim:null,c=T||st,pool=shuffle([...Array(106).keys()]),n=T?4:st.opp+1,names=['You','Ada','Bram','Chen'],sty=c.level===2?shuffle(['dump','hold','joker']):['dump','dump','dump'];
+ if(mode==='game'){const T=opts.tour?S.tsim:null,c=T||st,pool=shuffle([...Array(106).keys()]),n=T?4:st.opp+1,names=['You',...((T&&T.names)||shuffle([...CAST]).slice(0,3))],sty=c.level===2?shuffle(['dump','hold','joker']):['dump','dump','dump'];
   G={id:Date.now(),mode,players:Array.from({length:n},(_,i)=>({name:names[i],hand:pool.splice(0,14),opened:false,ai:i>0,style:i?sty[i-1]:''})),pool,table:[],turn:0,level:c.level,limit:c.timer,meld:c.meld,pen:c.pen,strict:c.strict?1:0,tour:T?1:0,log:[],rev:[],passes:0,hints:0,over:false,fresh:[],recent:[],sel:[],loose:[]};
   const first=T?T.round%n:Math.random()*n|0;G.first=first;G.snap={table:[],hand:[...G.players[0].hand]};G.turn=(first-1+n)%n;if(location.hash!=='#play')location.hash='play';nextTurn();return}
  else if(mode==='puzzle'){const p=PZ[opts.i],used=new Set();const table=p.t.map(s=>codes(s,used));const hand=codes(p.r,used);
@@ -584,12 +611,12 @@ function commitHuman(kind){const P=me(),played=G.snap.hand.filter(id=>!P.hand.in
 function humanDraw(kind){const P=me();const ti=turnInfo(),best=ti.best,miss=best>0?1:0,pool0=G.pool.length;G.wasOpen=P.opened;ACTG.undo();let n=kind==='timeout'&&G.changed?G.pen:1;const got=[];
  for(let i=0;i<n&&G.pool.length;i++){const id=G.pool.pop();P.hand.push(id);got.push(id)}
  if(!got.length)G.passes++;else G.passes=0;
- G.log.push({p:0,k:got.length?kind:'pass',ids:[],n:got.length,sec:Math.round(elapsed()),miss,best,cat:ti.cat});keepRev(null,pool0);G.fresh=got;G.recent=[...got];G.hl=[];G.shown=[];if(kind==='draw'&&Math.random()<.2)ham('draw');nextTurn()}
+ G.log.push({p:0,k:got.length?kind:'pass',ids:[],n:got.length,sec:Math.round(elapsed()),miss,best,cat:ti.cat});keepRev(null,pool0);G.fresh=got;G.recent=[...got];G.hl=[];G.shown=[];if(kind==='draw'&&Math.random()<.06)ham('draw');nextTurn()}
 function timeout(){if(G.mode!=='game'||G.tmo)return;G.tmo=1;const err=checkTurn();if(!err){commitHuman('play');return}
  G.changed=G.snap.hand.length!==me().hand.length||G.loose.length||manipulated()||JSON.stringify(G.table)!==JSON.stringify(G.snap.table);humanDraw('timeout');G.changed=false}
 function nextTurn(){clearInterval(tick);const n=G.players.length;if(G.passes>=n)return finish(-1,'blocked');if(G.log.length>800)return finish(-1,'blocked');
  G.turn=(G.turn+1)%n;const P=G.players[G.turn];
- if(P.ai){const gid=G.id;draw();setTimeout(()=>{if(!G||G.id!==gid||G.over)return;aiPlay(G.turn);const Q=G.players[G.turn];if(!Q.hand.length)return finish(G.turn,'out');if(G.fresh.length>=6&&Math.random()<.5)ham('idle',Q.name+' just dropped '+G.fresh.length+' tiles. Rude.');nextTurn()},S.settings.fast?250:850)}
+ if(P.ai){const gid=G.id;draw();setTimeout(()=>{if(!G||G.id!==gid||G.over)return;aiPlay(G.turn);const Q=G.players[G.turn];if(!Q.hand.length)return finish(G.turn,'out');if(G.fresh.length>=6&&Math.random()<.2)ham('idle',Q.name+' just dropped '+G.fresh.length+' tiles. Rude.');nextTurn()},S.settings.fast?250:850)}
  else{startHuman();draw()}}
 function aiPlay(p){const P=G.players[p],lvl=G.level;let placed=[],kept=[];
  if(!P.opened){let r=solve(P.hand,'value');if(lvl===3&&!G.fastSim&&r.value>=G.meld){const r2=solve(P.hand,'tiles');if(r2.value>=G.meld&&r2.tiles>r.tiles)r=r2}if(r.value>=G.meld){G.table.push(...r.sets);const u=new Set(r.sets.flat());placed.push(...u);P.hand=P.hand.filter(id=>!u.has(id));P.opened=true}}
@@ -638,7 +665,7 @@ function resultSheet(){const r=G.rec,w=G.players[G.winner].name,fixN=S.last?S.la
  if(r.tilesLeft&&handSum(me().hand)>40)coach.push(`You were caught holding ${handSum(me().hand)} points. Dump high tiles once an opponent is under five tiles.`);
  if(!coach.length)coach.push('Clean game: no passed plays, no timeouts. Raise the bot level or cut the clock.');
  const ti=G.tinfo,stand=t=>`<div class="scroll"><table><thead><tr><th>Standings</th><th class="n">Total</th></tr></thead><tbody>${G.players.map((p,i)=>[p.name,t[i]]).sort((a,b)=>b[1]-a[1]).map(([n,v])=>`<tr><td>${n==='You'?'<b>You</b>':esc(n)}</td><td class="n"><b>${v>0?'+':''}${v}</b></td></tr>`).join('')}</tbody></table></div>`;
- if(G.winner===0)confetti();ham(G.winner===0?'win':'lose');
+ if(G.winner===0)confetti();if(G.winner===0||Math.random()<.5)ham(G.winner===0?'win':'lose','',1);
  sheet(`${G.reason==='out'?`<div class="shout" aria-label="Rummikub!">${[...'Rummikub!'].map((ch,i)=>`<span style="color:var(--c${'RBO'[i%4]||'K'},var(--ink));animation-delay:${i*.05}s">${ch}</span>`).join('')}</div>`:''}<h2>${face(G.winner===0?'wink':'sad','sm')}${G.winner===0?(S.settings.jm?'Kol hakavod! ':'')+'You went out first':esc(w)+(G.reason==='out'?' went out':' wins on the lowest rack')}</h2>${ti?`<p><b>${ti.done?'Tournament over: you finished '+ti.place+(['st','nd','rd'][ti.place-1]||'th')+' of 4':'Round '+ti.round+' of '+ti.R+' complete'}</b></p>${stand(ti.totals)}<h3 style="margin-top:14px">This round</h3>`:''}
  <div class="scroll"><table><thead><tr><th>Player</th><th class="n">Tiles left</th><th class="n">Rack points</th><th class="n">Score</th></tr></thead><tbody>${G.players.map((p,i)=>`<tr><td>${esc(p.name)}${i===G.winner?' (winner)':''}</td><td class="n">${p.hand.length}</td><td class="n">${handSum(p.hand)}</td><td class="n"><b>${G.scores[i]>0?'+':''}${G.scores[i]}</b></td></tr>`).join('')}</tbody></table></div>
  <div class="kpis" style="margin:16px 0"><div class="kpi"><b>${r.place}</b><span>place of ${r.opp+1}</span></div><div class="kpi"><b>${r.dr>0?'+':''}${r.dr}</b><span>rating, now ${rating()}</span></div><div class="kpi"><b>${r.avg}s</b><span>avg turn</span></div><div class="kpi"><b>${Math.round(r.eff*100)}%</b><span>play efficiency</span></div><div class="kpi"><b>${r.manip}</b><span>manipulations</span></div></div>
@@ -725,7 +752,7 @@ function vTable(){const t=TC,n=t.names;
 function logHTML(){return`<div class="log">${G.log.map((l,i)=>{const p=G.players[l.p];const what=l.k==='play'?`played ${l.ids.length} (${l.v} pts)${l.m?' with rearrangement':''}`:l.k==='draw'?'drew':l.k==='timeout'?`timed out, drew ${l.n}`:'passed (pool empty)';
  return`<div><span class="mut">${i+1}.</span><b>${esc(p.name)}</b> ${what}${l.p===0?` · ${l.sec}s`:''}${l.miss?` · <span style="color:var(--red)">a ${l.best}-tile play existed</span>`:l.p===0&&l.k==='play'&&l.best>l.ids.length?` · <span style="color:var(--red)">max was ${l.best}</span>`:''}${l.ids.length?sT(l.ids):''}</div>`}).join('')||'<p class="mut">No moves yet.</p>'}</div>`}
 function puzzleDone(){const P=me();if(G.loose.length||P.hand.length||G.table.some(s=>!evalSet(s))){G.fails++;G.msg=P.hand.length?'Every rack tile has to reach the table.':'Some sets aren\'t valid yet.';if(G.fails>=2)G.msg+=' Stuck? Tap Hint for the answer.';G.err=1;draw();return}
- const sec=Math.round(elapsed()),p=PZ[G.pz],best=S.puz[p.id];if(S.sample)clearSample();S.puz[p.id]=best?Math.min(best,sec):sec;mark('puz');save();clearInterval(tick);G.over=true;render();ham('nice');
+ const sec=Math.round(elapsed()),p=PZ[G.pz],best=S.puz[p.id];if(S.sample)clearSample();S.puz[p.id]=best?Math.min(best,sec):sec;mark('puz');save();clearInterval(tick);G.over=true;render();if(Math.random()<.35)ham('nice');
  sheet(`<h2>Solved in ${sec}s</h2><p>${esc(p.s)}</p><p class="mut">${best?'Best '+Math.min(best,sec)+'s':'First solve'}${G.hints?' · hint used':''}</p><div class="row"><button class="btn pri" data-act="pz" data-arg="${(G.pz+1)%PZ.length}">Next puzzle</button><button class="btn" data-act="closesheet">Back to list</button></div>`)}
 function meldDone(){if(G.loose.length||!G.table.length||G.table.some(s=>!evalSet(s))){G.msg=G.table.length?'Every set has to be valid.':'Build at least one set from your rack.';G.err=1;draw();return}
  const v=G.table.reduce((a,s)=>a+evalSet(s).value,0),opt=G.opt.value,sec=Math.round(elapsed());clearInterval(tick);G.over=true;
@@ -770,7 +797,7 @@ function vPlay(){V.classList.toggle('full',!!G&&!G.over);if(TC&&(!G||G.over))ret
  ${G.mode==='game'?`${G.tour?'':'<button class="btn" data-act="g" data-arg="tiles">Unseen</button>'}<button class="btn" data-act="g" data-arg="log">Log</button>`:''}</div></div>`;
  const nb=document.getElementById('brd'),nr=document.querySelector('.rk .tiles');nb.scrollTop=bs;nr.scrollTop=rs;for(const b of[nb,nr]){const ft=b.querySelector('.t.fresh,.t.hint');if(ft){const x=ft.getBoundingClientRect(),y=b.getBoundingClientRect();if(x.top<y.top||x.bottom>y.bottom)b.scrollTop+=x.top-y.top-24}}clock()}
 function vSetup(){const s=S.settings,seg=(k,vals,labs)=>`<div class="seg" role="group">${vals.map((v,i)=>`<button aria-pressed="${s[k]===v}" data-act="setv" data-arg="${k}:${v}">${labs[i]}</button>`).join('')}</div>`;
- V.innerHTML=`<div class="wrap"><h1>New practice game</h1><p class="mut" style="margin-top:8px">Full rules: 106 tiles, 14 each, initial meld from your own rack, rearrange freely once you're open. Bots play at real speed.</p>
+ V.innerHTML=`<div class="wrap"><h1>New practice game</h1><p class="mut" style="margin-top:8px">Full rules: 106 tiles, 14 each, initial meld from your own rack, rearrange freely once you're open. Bots play at real speed, and three opponents are drawn from a cast of fourteen each game.</p>
  <div class="card" style="display:grid;gap:16px;margin-top:16px">
  <div><h3>Opponents</h3>${seg('opp',[1,2,3],['1','2','3 (tournament table)'])}</div>
  <div><h3>Bot level</h3>${seg('level',[0,1,2,3],LV)}<p class="note" style="margin-top:6px">Casual plays sets from its rack. Club also lays off. Champion steals from the table and rescues jokers, and each bot has its own style. World class finds the exact biggest play every turn, jokers included, opens with as many tiles as it can, and holds a joker back until it buys extra tiles.</p></div>
@@ -780,7 +807,7 @@ function vSetup(){const s=S.settings,seg=(k,vals,labs)=>`<div class="seg" role="
  <div><h3>Joker rule</h3>${seg('strict',[0,1],['Open','Strict'])}<p class="note" style="margin-top:6px">Open: move a table joker any way that leaves every set valid. Strict: a joker leaves its set only when a tile takes its place and the rest of that set stays together.</p></div>
  <div class="row"><button class="btn pri" data-act="newgame" style="min-width:180px">Deal tiles</button><label class="row small"><input type="checkbox" id="fast" style="width:22px;min-height:22px" ${s.fast?'checked':''}> Fast bots</label></div></div>
  <section><h2>Tournament simulation</h2>${S.tsim?`<div class="card"><p><b>Round ${S.tsim.round+1} of ${S.tsim.R}</b> · your total ${S.tsim.totals[0]>0?'+':''}${S.tsim.totals[0]} · others ${S.tsim.totals.slice(1).map(v=>(v>0?'+':'')+v).join(', ')}</p><div class="row"><button class="btn pri" data-act="tnext">Play round ${S.tsim.round+1}</button><button class="btn" data-act="tabandon">Abandon</button></div></div>`
- :`<div class="card" style="display:grid;gap:12px"><p class="small mut" style="margin:0">Several rounds against the same three opponents with points carried forward, a rotating first player, and no hints or Unseen tracker. It uses the bot level, clock, penalty, meld and joker rule chosen above.</p><div><h3>Rounds</h3>${seg('rounds',[3,5,8],['3','5','8'])}</div><div class="row"><button class="btn pri" data-act="tstart">Start tournament</button></div></div>`}</section>
+ :`<div class="card" style="display:grid;gap:12px"><p class="small mut" style="margin:0">Several rounds against the same three opponents (drawn from the cast when you start) with points carried forward, a rotating first player, and no hints or Unseen tracker. It uses the bot level, clock, penalty, meld and joker rule chosen above.</p><div><h3>Rounds</h3>${seg('rounds',[3,5,8],['3','5','8'])}</div><div class="row"><button class="btn pri" data-act="tstart">Start tournament</button></div></div>`}</section>
  <section><h2>Table clock</h2><div class="card" style="display:grid;gap:12px"><p class="small mut" style="margin:0">Playing with real tiles? This runs the turn clock (${s.timer||60}s, penalty ${s.pen}), counts timeouts, scores the game and files it in your tournament log.</p><label class="f">Players in turn order, you first<input id="tcnames" maxlength="70" value="${esc(s.tcNames)}"></label><div class="row"><button class="btn pri" data-act="tcstart">Start table clock</button></div></div></section>
  <section><h2>How to move tiles</h2><ul class="small" style="padding-left:20px"><li>Tap rack tiles to select them, then <b>New set</b>, or tap any set on the table to add them to it.</li><li>With nothing selected, tap a table tile to pick it up. Tiles you hold must go back on the table before <b>Done</b>.</li><li><b>Undo</b> restores the table to the start of your turn. If the clock runs out on an invalid table, it resets and you draw the penalty.</li><li><b>789 / 777</b> sorts your rack by colour runs or by number groups.</li><li><b>Hint</b> rings the tiles of the biggest play in green and names the sets to build. Tap it again and it lays the play out for you.</li></ul></section></div>`;
  const f=document.getElementById('fast');f.onchange=()=>{S.settings.fast=f.checked;save()};const tn=document.getElementById('tcnames');tn.onchange=()=>{S.settings.tcNames=tn.value;save()}}
@@ -948,7 +975,7 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(
  if(a==='gtt'){e.stopPropagation();if(G.turn===0&&!G.players[0].ai)ACTG.tt(arg);return}
  if(a==='closesheet'){SH.innerHTML='';if(G&&G.over){const dm=G.mode!=='game';G=null;D=null;if(dm&&route()!=='drills'){location.hash='drills';return}}render();return}
  if(a==='quitok'){SH.innerHTML='';clearInterval(tick);if(G&&G.tour){S.tsim=null;save()}G=null;render();return}
- if(a==='tstart'){const c=S.settings;S.tsim={round:0,R:c.rounds,totals:[0,0,0,0],level:c.level,timer:c.timer,meld:c.meld,pen:c.pen,strict:c.strict};save();newGame('game',{tour:1});return}
+ if(a==='tstart'){const c=S.settings;S.tsim={round:0,R:c.rounds,names:shuffle([...CAST]).slice(0,3),totals:[0,0,0,0],level:c.level,timer:c.timer,meld:c.meld,pen:c.pen,strict:c.strict};save();newGame('game',{tour:1});return}
  if(a==='tnext'){SH.innerHTML='';if(S.tsim)newGame('game',{tour:1});return}
  if(a==='tabandon'){S.tsim=null;save();render();return}
  if(a==='review'){reviewList();return}
